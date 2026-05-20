@@ -1043,7 +1043,7 @@
                             if (bodyObj.generationConfig?.responseModalities) delete bodyObj.generationConfig.responseModalities;
                         }
 
-                        const isGemini2 = requestSpec.path.match(/\/models\/gemini-2/);
+                        const isGemini2 = requestSpec.path.match(/\/models\/gemini-[23]/);
                         const isJsonMode =
                             bodyObj.generationConfig?.responseMimeType === "application/json" ||
                             bodyObj.generationConfig?.response_mime_type === "application/json";
