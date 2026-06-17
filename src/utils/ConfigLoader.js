@@ -119,17 +119,17 @@ class ConfigLoader {
                     );
                 } else {
                     this.logger.warn("[System] models.json has unexpected format, using default model list.");
-                    config.modelList = [{ name: "models/gemini-2.5-flash" }];
+                    config.modelList = [{ name: "models/gemini-3.5-flash" }];
                 }
             } else {
                 this.logger.warn("[System] models.json not found, using default model list.");
-                config.modelList = [{ name: "models/gemini-2.5-flash" }];
+                config.modelList = [{ name: "models/gemini-3.5-flash" }];
             }
         } catch (error) {
             this.logger.error(
                 `[System] Failed to read or parse models.json: ${error.message}, using default model list.`
             );
-            config.modelList = [{ name: "models/gemini-2.5-flash" }];
+            config.modelList = [{ name: "models/gemini-3.5-flash" }];
         }
 
         this._printConfiguration(config);

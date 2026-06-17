@@ -431,7 +431,7 @@ class FormatConverter {
         // Parse model suffixes in fixed order:
         // 1) streaming override: only `-real` / `-fake` at the end
         // 2) thinkingLevel override: `-minimal` / `(minimal)` etc.
-        const rawModel = openaiBody.model || "gemini-2.5-flash-lite";
+        const rawModel = openaiBody.model || "gemini-3.5-flash-lite";
         const { cleanModelName: streamStrippedModel, streamingMode: modelStreamingMode } =
             FormatConverter.parseModelStreamingModeSuffix(rawModel);
         const { cleanModelName, thinkingLevel: modelThinkingLevel } =
@@ -936,7 +936,7 @@ class FormatConverter {
      * @param {string} modelName - The model name
      * @param {object} streamState - Optional state object to track thought mode
      */
-    translateGoogleToOpenAIStream(googleChunk, modelName = "gemini-2.5-flash-lite", streamState = null) {
+    translateGoogleToOpenAIStream(googleChunk, modelName = "gemini-3.5-flash-lite", streamState = null) {
         this.logger.debug(`[Adapter] Debug: Received Google chunk for OpenAI: ${googleChunk}`);
 
         // Ensure streamState exists to properly track tool call indices
@@ -1118,7 +1118,7 @@ class FormatConverter {
      * @param {object} streamState - State object to track stream progress
      * @returns {string|null} - SSE formatted events for Response API
      */
-    translateGoogleToResponseAPIStream(googleChunk, modelName = "gemini-2.5-flash-lite", streamState = null) {
+    translateGoogleToResponseAPIStream(googleChunk, modelName = "gemini-3.5-flash-lite", streamState = null) {
         this.logger.debug(`[Adapter] Debug: Received Google chunk for Response API: ${googleChunk}`);
 
         // Ensure streamState exists
@@ -1601,7 +1601,7 @@ class FormatConverter {
     /**
      * Convert Google non-stream response to OpenAI format
      */
-    convertGoogleToOpenAINonStream(googleResponse, modelName = "gemini-2.5-flash-lite") {
+    convertGoogleToOpenAINonStream(googleResponse, modelName = "gemini-3.5-flash-lite") {
         try {
             this.logger.debug(
                 `[Adapter] Debug: Received Google response for OpenAI non-stream: ${JSON.stringify(googleResponse)}`
@@ -1709,7 +1709,7 @@ class FormatConverter {
      * @param {string} modelName - Model name
      * @returns {object} - OpenAI Response API format response
      */
-    convertGoogleToResponseAPINonStream(googleResponse, modelName = "gemini-2.5-flash-lite", responseDefaults = {}) {
+    convertGoogleToResponseAPINonStream(googleResponse, modelName = "gemini-3.5-flash-lite", responseDefaults = {}) {
         try {
             this.logger.debug(
                 `[Adapter] Debug: Received Google response for Response API non-stream: ${JSON.stringify(googleResponse)}`
@@ -1965,7 +1965,7 @@ class FormatConverter {
         // Parse model suffixes in fixed order:
         // 1) streaming override: only `-real` / `-fake` at the end
         // 2) thinkingLevel override: `-minimal` / `(minimal)` etc.
-        const rawModel = claudeBody.model || "gemini-2.5-flash-lite";
+        const rawModel = claudeBody.model || "gemini-3.5-flash-lite";
         const { cleanModelName: streamStrippedModel, streamingMode: modelStreamingMode } =
             FormatConverter.parseModelStreamingModeSuffix(rawModel);
         const { cleanModelName, thinkingLevel: modelThinkingLevel } =
@@ -2390,7 +2390,7 @@ class FormatConverter {
      * @param {string} modelName - The model name
      * @param {object} streamState - State object to track streaming progress
      */
-    translateGoogleToClaudeStream(googleChunk, modelName = "gemini-2.5-flash-lite", streamState = null) {
+    translateGoogleToClaudeStream(googleChunk, modelName = "gemini-3.5-flash-lite", streamState = null) {
         this.logger.debug(`[Adapter] Debug: Received Google chunk for Claude: ${googleChunk}`);
 
         if (!streamState) {
@@ -2627,7 +2627,7 @@ class FormatConverter {
     /**
      * Convert Google non-stream response to Claude format
      */
-    convertGoogleToClaudeNonStream(googleResponse, modelName = "gemini-2.5-flash-lite") {
+    convertGoogleToClaudeNonStream(googleResponse, modelName = "gemini-3.5-flash-lite") {
         try {
             this.logger.debug(
                 `[Adapter] Debug: Received Google response for Claude non-stream: ${JSON.stringify(googleResponse)}`
@@ -2740,7 +2740,7 @@ class FormatConverter {
         // Parse model suffixes in fixed order:
         // 1) streaming override: only `-real` / `-fake` at the end
         // 2) thinkingLevel override: `-minimal` / `(minimal)` etc.
-        const rawModel = responseBody.model || "gemini-2.5-flash-lite";
+        const rawModel = responseBody.model || "gemini-3.5-flash-lite";
         const { cleanModelName: streamStrippedModel, streamingMode: modelStreamingMode } =
             FormatConverter.parseModelStreamingModeSuffix(rawModel);
         const { cleanModelName, thinkingLevel: modelThinkingLevel } =
